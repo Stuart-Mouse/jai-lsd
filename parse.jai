@@ -383,7 +383,7 @@ LSD_evaluate_node :: (script: *Script, node: *Node, provided_storage: *void = nu
         if provided_storage {
             // log("copying Any.{ %, % } for node % -> provided storage %", as_type(any.type), any.value_pointer, node, provided_storage);
             memcpy(provided_storage, any.value_pointer, any.type.runtime_size);
-            `return Any.{ node.value_type, provided_storage };
+            return,invoker Any.{ node.value_type, provided_storage };
         }
         
         ok, result := push_any(*script.stack, any, should_push_by_pointer(node));
@@ -393,7 +393,7 @@ LSD_evaluate_node :: (script: *Script, node: *Node, provided_storage: *void = nu
         // if !is_aggregate(any.type)  print("%", any);
         // print(" (%)", as_type(any.type));
         // print("\n");
-        `return result;
+        return,invoker result;
     }
     
     if node.node_type == {
